@@ -151,8 +151,8 @@ def apply_visibility_rules(formatted_ul, raw_ul):
     """
     Mask the fields that must not be displayed and return the result as a dict.
 
-    - Protected legacy Siren: address masked everywhere. If not a PM, commune and
-      denomination are masked too.
+    - Protected legacy Siren: address masked everywhere. If not a PM, commune (with
+      departement and region) and denomination are masked too.
     - Diffusion partielle: sigle, address and PP dirigeants masked, plus the denomination
       if not a PM.
 

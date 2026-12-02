@@ -34,6 +34,8 @@ _ETABLISSEMENT_COMMUNE_MASK_FIELDS = (
     "libelle_commune",
     "libelle_commune_etranger",
     "epci",
+    "departement",
+    "region",
 )
 
 

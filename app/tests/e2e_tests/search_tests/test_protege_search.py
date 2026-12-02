@@ -20,7 +20,7 @@ from app.tests.e2e_tests.search_tests.search_fixtures import (
 PROTEGE_LEGACY = (PROTEGE_LEGACY_PM, PROTEGE_LEGACY_EI, PROTEGE_LEGACY_NON_PM)
 PROTEGE_LEGACY_NON_PMS = (PROTEGE_LEGACY_EI, PROTEGE_LEGACY_NON_PM)
 ADRESSE_FIELDS = ("adresse", "code_postal", "libelle_voie", "latitude", "longitude")
-COMMUNE_FIELDS = ("commune", "libelle_commune", "epci")
+COMMUNE_FIELDS = ("commune", "libelle_commune", "epci", "departement", "region")
 DENOMINATION_FIELDS = ("nom_complet", "nom_raison_sociale", "sigle")
 DIRIGEANT_PP_FIELDS = (
     "nom",

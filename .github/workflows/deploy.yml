@@ -47,8 +47,6 @@ jobs:
       max-parallel: 1
       matrix:
         include:
-          - environment: staging-04
-            host: SSH_HOST_STAGING_04
           - environment: staging-03
             host: SSH_HOST_STAGING_03
     steps:

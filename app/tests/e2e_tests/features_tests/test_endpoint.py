@@ -1537,3 +1537,33 @@ def test_noms_de_domaine(api_response_tester):
     ]
     assert noms_de_domaine[0] == "balneo-bien-etre.com"
     assert noms_de_domaine.count("portail-cloture.com") == 1
+
+
+def test_dirigeant_pp_qualite_artisan(api_response_tester):
+    """Test the qualité artisan of a PP dirigeant."""
+    path = "search?q=829355155"
+    api_response_tester.assert_api_response_code_200(path)
+    dirigeants = api_response_tester.get_api_response(path).json()["results"][0][
+        "dirigeants"
+    ]
+    qualites_artisan = [
+        dirigeant.get("qualite_artisan")
+        for dirigeant in dirigeants
+        if dirigeant["type_dirigeant"] == "personne physique"
+    ]
+    assert "Maître artisan" in qualites_artisan
+
+
+def test_activite_principale_registre_metier_rne(api_response_tester):
+    """
+    Test if the RNE code APRM of the siège is exposed in the INSEE format
+    while INSEE has none for this etablissement.
+    """
+    path = "search?q=490193059"
+    api_response_tester.assert_api_response_code_200(path)
+    api_response_tester.test_field_value(
+        path, 0, "siege.activite_principale_registre_metier_rne", "4120AZ"
+    )
+    api_response_tester.test_field_value(
+        path, 0, "siege.activite_principale_registre_metier", None
+    )

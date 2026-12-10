@@ -49,7 +49,9 @@ def test_non_diffusible_ul_keeps_date_demission_of_dirigeant_pp():
     dirigeants = format_dirigeants(
         dirigeants_pp=[{**GERANT, "date_demission": "2026-07-31"}]
     )
-    formatted_ul = {"dirigeants": [d.dict(exclude_unset=True) for d in dirigeants]}
+    formatted_ul = {
+        "dirigeants": [d.model_dump(exclude_unset=True) for d in dirigeants]
+    }
     [dirigeant] = mask_unite_legale(formatted_ul, is_pm=True, is_ul_nd=True)[
         "dirigeants"
     ]

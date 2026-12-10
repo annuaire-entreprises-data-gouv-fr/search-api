@@ -4,7 +4,7 @@ fastapi[standard]==0.162.5
 orjson==3.13.0
 pydantic==2.14.1
 pydantic-settings==2.16.0
-redis==8.1.0
+redis==8.2.0
 requests==2.34.1
 sentry-sdk==2.75.0
 PyYAML==6.0.2

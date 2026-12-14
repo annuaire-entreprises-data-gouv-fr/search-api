@@ -1529,7 +1529,7 @@ def test_dirigeant_pm_demissionnaire(api_response_tester):
 
 
 def test_noms_de_domaine(api_response_tester):
-    """Test if the RNE hostnames are exposed and in alphabetical order."""
+    """Test if the RNE noms de domaine are exposed and in alphabetical order."""
     path = "search?q=808039259"
     api_response_tester.assert_api_response_code_200(path)
     noms_de_domaine = api_response_tester.get_api_response(path).json()["results"][0][

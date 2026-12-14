@@ -1789,14 +1789,13 @@ components:
             type: string
           example: ["example.com", "exemple.fr"]
           description: |-
-            Noms de domaine déclarés au RNE par l'entreprise et nettoyés. Notamment :
+            Noms de domaine déclarés au RNE par l'entreprise, les valeurs ne sont ni normalisées ni vérifiées.
 
-            - seule la partie nom de domaine est conservée
-              `https://www.Exemple.fr/contact?q=ex#ex` devient `exemple.fr`
-            - sont écartées les adresses e-mail et les valeurs qui ne sont pas des noms de
-              domaine (`exemple@ex.fr`, aucun, néant, etc.)
-            - sont écartés les domaines utilisés par au moins 5 Siren (`inpi.fr`, `gmail.com`, `github.com`).
-            - les domaines d'une entreprise sont dédoublonnés
+            - sont écartées les adresses e-mail
+            - les noms de domaine d'une entreprise sont dédoublonnés et triés par ordre
+              alphabétique
+            - masqués (`[NON-DIFFUSIBLE]` ou `[PROTÉGÉ]`) pour les entreprises individuelles
+              non-diffusibles ou protégées
 
             Les noms de domaine restent des déclarations libres sur le guichet unique, non vérifiées,
             et n'engagent que l'entreprise elle-même.

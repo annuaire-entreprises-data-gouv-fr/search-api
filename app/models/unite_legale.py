@@ -96,6 +96,7 @@ class DirigeantsPP(BaseModel):
     qualite: str | None = None
     nationalite: str | None = None
     date_demission: str | None = None
+    qualite_artisan: str | None = None
     type_dirigeant: Literal["personne physique"]
 
 

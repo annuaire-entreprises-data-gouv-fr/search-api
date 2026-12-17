@@ -22,6 +22,7 @@ class Etablissement(BaseModel):
     activite_principale: str | None = None
     activite_principale_naf25: str | None = None
     activite_principale_registre_metier: str | None = None
+    activite_principale_registre_metier_rne: str | None = None
     ancien_siege: bool | None = None
     annee_tranche_effectif_salarie: str | None = None
     adresse: str | None = None

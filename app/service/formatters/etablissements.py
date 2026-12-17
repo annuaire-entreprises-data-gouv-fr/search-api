@@ -17,6 +17,7 @@ def format_etablissement(source_etablissement):
         "activite_principale_registre_metier": get_field(
             "activite_principale_registre_metier"
         ),
+        "activite_principale_registre_metier_rne": get_field("code_aprm"),
         "annee_tranche_effectif_salarie": get_field("annee_tranche_effectif_salarie"),
         "ancien_siege": get_field("ancien_siege"),
         "adresse": get_field("adresse"),
@@ -79,6 +80,7 @@ def format_etablissements_list(
 ):
     hidden_fields = [
         "activite_principale_registre_metier",
+        "activite_principale_registre_metier_rne",
         "coordonnees",
         "cedex",
         "code_pays_etranger",

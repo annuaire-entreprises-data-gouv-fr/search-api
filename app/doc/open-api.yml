@@ -1782,6 +1782,24 @@ components:
             de l’article 21 du règlement européen 2016/679 RGPD (article R.123-320 du
             Code de commerce). `true` : opposition, `false` : pas d'opposition,
             `null` : unité légale absente du RNE (source : RNE).
+        noms_de_domaine:
+          type: array
+          nullable: true
+          items:
+            type: string
+          example: ["example.com", "exemple.fr"]
+          description: |-
+            Noms de domaine déclarés au RNE par l'entreprise, les valeurs ne sont ni normalisées ni vérifiées.
+
+            - sont écartées les adresses e-mail
+            - les noms de domaine d'une entreprise sont dédoublonnés et triés par ordre
+              alphabétique
+            - masqués (`[NON-DIFFUSIBLE]` ou `[PROTÉGÉ]`) pour les entreprises individuelles
+              non-diffusibles ou protégées
+
+            Les noms de domaine restent des déclarations libres sur le guichet unique, non vérifiées,
+            et n'engagent que l'entreprise elle-même.
+            Valeur à `null` si aucun nom de domaine n'est déclaré (source : RNE).
         matching_etablissements:
           type: array
           description: >-

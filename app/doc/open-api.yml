@@ -1090,10 +1090,9 @@ components:
           type: string
           format: date
           nullable: true
-          example: "2014-04-29"
+          deprecated: true
           description: >-
-            Date de début d'une période de l'historique d'un
-            établissement (source : base SIRENE).
+            ⚠️ Déprécié : champ toujours vide.
         date_fermeture:
           type: string
           nullable: true
@@ -1122,8 +1121,9 @@ components:
         geo_id:
           nullable: true
           type: string
+          deprecated: true
           description: >-
-            Obsolète : champs toujours vide.
+            ⚠️ Déprécié : champ toujours vide.
         latitude:
           type: string
           example: "48.83002"
@@ -1352,10 +1352,9 @@ components:
           type: string
           format: date
           nullable: true
-          example: "2014-04-29"
+          deprecated: true
           description: >-
-            Date de début d'une période de l'historique d'un
-            établissement (source : base SIRENE).
+            ⚠️ Déprécié : champ toujours vide.
         date_fermeture:
           type: string
           nullable: true
@@ -1367,10 +1366,11 @@ components:
           type: string
           format: date-time
           nullable: true
-          example: "2023-09-21T03:34:50"
+          deprecated: true
+          example: null
           description: >-
-            Date du dernier traitement de l'établissement dans le
-            répertoire Sirene (source : base SIRENE). Obsolète.
+            ⚠️ Déprécié : champ toujours vide, utiliser le champ
+            date_mise_a_jour_insee à la place.
         date_mise_a_jour_insee:
           type: string
           format: date-time
@@ -1415,13 +1415,15 @@ components:
         geo_adresse:
           nullable: true
           type: string
+          deprecated: true
           description: >-
-            Obsolète : champs toujours vide.
+            ⚠️ Déprécié : champ toujours vide.
         geo_id:
           nullable: true
           type: string
+          deprecated: true
           description: >-
-            Obsolète : champs toujours vide.
+            ⚠️ Déprécié : champ toujours vide.
         indice_repetition:
           nullable: true
           type: string
@@ -1913,6 +1915,8 @@ components:
             est_l100_3:
               type: boolean
               deprecated: true
+              description: >-
+                ⚠️ Déprécié : champ toujours vide.
               nullable: true
               example: null
             est_siae:

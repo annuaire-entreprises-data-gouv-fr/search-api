@@ -1526,3 +1526,15 @@ def test_dirigeant_pm_demissionnaire(api_response_tester):
     )
     assert date_demission_by_denomination["REGION AUVERGNE RHONE ALPES"] == "2024-12-20"
     assert date_demission_by_denomination["CAISSE DES DEPOTS ET CONSIGNATIONS"] is None
+
+
+def test_noms_de_domaine(api_response_tester):
+    """Test if the RNE noms de domaine are exposed and in alphabetical order."""
+    path = "search?q=808039259"
+    api_response_tester.assert_api_response_code_200(path)
+    complements = api_response_tester.get_api_response(path).json()["results"][0][
+        "complements"
+    ]
+    noms_de_domaine = complements["noms_de_domaine"]
+    assert noms_de_domaine[0] == "balneo-bien-etre.com"
+    assert noms_de_domaine.count("portail-cloture.com") == 1

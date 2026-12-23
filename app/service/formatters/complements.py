@@ -50,6 +50,7 @@ def format_complements(result_unite_legale):
         "statut_entrepreneur_spectacle",
     )
     type_siae = string_list_to_string(get_field("type_siae"))
+    noms_de_domaine = get_field("noms_de_domaine")
     return Complements(
         collectivite_territoriale=collectivite_territoriale,
         convention_collective_renseignee=convention_collective_renseignee,
@@ -83,4 +84,5 @@ def format_complements(result_unite_legale):
         identifiant_association=identifiant_association,
         statut_entrepreneur_spectacle=statut_entrepreneur_spectacle,
         type_siae=type_siae,
+        noms_de_domaine=noms_de_domaine,
     )

@@ -1294,6 +1294,16 @@ components:
           description: >-
             Activité principale de l'établissement au Registre
             des Métiers (source : base SIRENE).
+        activite_principale_registre_metier_rne:
+          type: string
+          nullable: true
+          example: "4120AZ"
+          description: >-
+            Activité principale de l'établissement au Répertoire des Métiers (APRM)
+            (source : RNE). Présent uniquement sur le siège.
+            Distinct de `activite_principale_registre_metier` (source : base SIRENE) :
+            ce code RNE est renseigné bien plus souvent, et les deux valeurs peuvent
+            différer.
         annee_tranche_effectif_salarie:
           type: string
           nullable: true

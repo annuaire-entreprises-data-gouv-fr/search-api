@@ -1,5 +1,5 @@
 elastic-apm==6.26.2
-elasticsearch==9.3.0
+elasticsearch==9.6.1
 fastapi[standard]==0.165.0
 orjson==3.13.0
 pydantic==2.14.1

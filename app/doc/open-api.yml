@@ -1982,6 +1982,21 @@ components:
               description: >-
                 Type de structure de l'inclusion
                 (source : Marché de l'Inclusion)
+            noms_de_domaine:
+              type: array
+              items:
+                type: string
+              example: ["example.com", "exemple.fr"]
+              description: |-
+                Noms de domaine déclarés au RNE par l'entreprise, les valeurs ne sont ni normalisées ni vérifiées.
+
+                - sont écartées les adresses e-mail
+                - les noms de domaine d'une entreprise sont dédoublonnés et triés par ordre
+                  alphabétique
+
+                Les noms de domaine restent des déclarations libres sur le guichet unique, non vérifiées,
+                et n'engagent que l'entreprise elle-même.
+                Liste vide si aucun nom de domaine n'est déclaré (source : RNE).
         tva:
           type: array
           description: >-

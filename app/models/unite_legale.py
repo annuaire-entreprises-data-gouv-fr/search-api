@@ -171,6 +171,7 @@ class Complements(BaseModel):
     identifiant_association: str | None = None
     statut_entrepreneur_spectacle: str | None = None
     type_siae: str | None = None
+    noms_de_domaine: list[str] | None = None
     a_aide_minimis: bool = False
     a_aide_ademe: bool = False
     est_administration: bool = Field(

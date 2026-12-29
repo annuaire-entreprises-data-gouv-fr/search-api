@@ -137,11 +137,17 @@ jobs:
             echo "ENV=${{ secrets.ENV_STAGING }}" >> $GITHUB_ENV
           fi
       - name: Run app and e2e tests
+        timeout-minutes: 10
         run: |
           cd app
           fastapi run &
+          if ! curl --silent --show-error --fail --output /dev/null \
+            --retry 10 --retry-delay 2 --retry-connrefused --retry-max-time 60 --max-time 15 \
+            http://localhost:8000/health/elastic; then
+            echo "::error::Application or Elasticsearch unreachable, tests not run"
+            exit 1
+          fi
           echo "********** Application is up **********"
-          sleep 10
           pytest tests/e2e_tests/features_tests -v
         env:
           ELASTIC__URL: ${{env.ELASTIC__URL}}
@@ -218,11 +224,17 @@ jobs:
             echo "ELASTIC__PASSWORD=${{ secrets.ELASTIC_PASSWORD_STAGING }}" >> $GITHUB_ENV
           fi
       - name: Run app and search tests
+        timeout-minutes: 10
         run: |
           cd app
           fastapi run &
+          if ! curl --silent --show-error --fail --output /dev/null \
+            --retry 10 --retry-delay 2 --retry-connrefused --retry-max-time 60 --max-time 15 \
+            http://localhost:8000/health/elastic; then
+            echo "::error::Application or Elasticsearch unreachable, tests not run"
+            exit 1
+          fi
           echo "********** Application is up **********"
-          sleep 10
           pytest tests/e2e_tests/search_tests -v -rxX
         env:
           ELASTIC__URL: ${{env.ELASTIC__URL}}

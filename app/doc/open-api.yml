@@ -956,6 +956,13 @@ components:
             Date depuis laquelle le dirigeant est démissionnaire de son rôle alors
             qu'il figure encore parmi les dirigeants ; null sinon (Source : INPI).
           example: '2026-04-30'
+        qualite_artisan:
+          type: string
+          nullable: true
+          enum: ["Artisan", "Artisan d'art", "Maître artisan", "Maître artisan en métier d'art", null]
+          description: >-
+            Qualité d'artisan du dirigeant (source : RNE).
+          example: Maître artisan
         type_dirigeant:
           type: string
           description: >-

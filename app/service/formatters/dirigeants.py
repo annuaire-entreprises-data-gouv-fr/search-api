@@ -23,6 +23,7 @@ def format_dirigeants(dirigeants_pp=None, dirigeants_pm=None):
                 qualite=get_value(dirigeant_pp, "role"),
                 nationalite=get_value(dirigeant_pp, "nationalite"),
                 date_demission=get_value(dirigeant_pp, "date_demission"),
+                qualite_artisan=get_value(dirigeant_pp, "qualite_artisan"),
                 type_dirigeant="personne physique",
             )
             if get_value(dirigeant_pp, "est_protege", False):

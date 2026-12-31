@@ -116,12 +116,15 @@ paths:
         - name: activite_principale
           in: query
           description: >-
-            <a href=https://www.insee.fr/fr/information/8617910>Le
-            code NAF ou code APE, un code d'activité suivant la nomenclature NAF 2025 de
+            <a href=https://www.insee.fr/fr/information/2406147>Le
+            code NAF ou code APE, un code d'activité suivant la nomenclature de
             l'INSEE</a>. Ce paramètre accepte une valeur unique ou une liste de
             valeurs séparées par des virgules.
-            Seuls les codes NAF 2025 sont acceptés. Les entreprises qui ont gardé un ancien
-            code, notamment celles qui sont cessées, ne sortent donc pas avec ce filtre.
+            Les codes de toutes les nomenclatures (NAF 2025, 2008, 2003, 1993 et NAP) sont
+            acceptés, sans conversion de l'une à l'autre : les entreprises cessées ou en
+            sommeil gardent leur ancien code. Pour obtenir les entreprises actives et
+            cessées d'un secteur, indiquer les codes de chaque nomenclature (exemple :
+            `01.12Y,01.12Z`).
             Il ne s'applique qu'à l'unité légale, et non à ses établissements.
           example: "01.12Y,28.15Y"
           required: false
@@ -463,14 +466,41 @@ paths:
           example: "7344,6544"
           schema:
             type: string
+        - name: nomenclature_activite_principale
+          in: query
+          description: >
+            Nomenclature du code `activite_principale` de l'unité légale (source : base
+            SIRENE). Combiné à `section_activite_principale`, ce filtre lève l'ambiguïté
+            d'une lettre : avec la section `K`, `NAF2025` ne garde que les
+            télécommunications et l'informatique, `NAFRev2` que la finance et l'assurance.
+
+              * `NAF2025` - NAF 2025
+              * `NAFRev2` - NAF 2008
+              * `NAFRev1` - NAF 2003
+              * `NAF1993` - NAF 1993
+              * `NAP` - Nomenclature d'activités et de produits, avant 1993
+
+            Ce paramètre accepte une valeur unique ou une liste de valeurs
+            séparées par des virgules.
+          example: "NAF2025,NAFRev2"
+          required: false
+          schema:
+            type: string
         - name: section_activite_principale
           in: query
           description: >
-            <a href=https://www.insee.fr/fr/information/8617910>Section NAF 2025 de
+            <a href=https://www.insee.fr/fr/information/2406147>Section de
 
-            l'activité principale</a>. Les entreprises dont le code n'est pas en NAF 2025,
-            notamment celles qui sont cessées, n'ont pas de section et ne sortent donc pas
-            avec ce filtre.
+            l'activité principale</a>, dans la nomenclature du code
+            `activite_principale` de chaque entreprise. Une même lettre peut donc désigner
+            des secteurs différents : `K` renvoie à la fois les télécommunications et
+            l'informatique (NAF 2025), la finance et l'assurance (NAF 2008), l'immobilier
+            et les services aux entreprises (NAF 1993 et 2003). Les codes d'avant 1993
+            (exemple : `64.11`) n'ont pas de section.
+            Le filtre `nomenclature_activite_principale` permet de ne garder qu'une
+            nomenclature.
+
+            Sections communes à la NAF 2025 et à la NAF 2008 :
 
               * `A` - Agriculture, sylviculture et pêche
               * `B` - Industries extractives
@@ -480,9 +510,14 @@ paths:
               * `E` - Production et distribution d'eau ; assainissement, gestion des
             déchets et dépollution
               * `F` -  Construction
-              * `G` -  Commerce
+              * `G` -  Commerce (y compris réparation d'automobiles et de motocycles en
+            NAF 2008)
               * `H` -  Transports et entreposage
               * `I` -  Hébergement et restauration
+
+            Sections suivantes de la
+            <a href=https://www.insee.fr/fr/information/8617910>NAF 2025</a> :
+
               * `J` -  Édition, diffusion et activités de production et de distribution
             de contenu
               * `K` -  Télécommunications, programmation informatique, conseil,
@@ -500,6 +535,44 @@ paths:
             indifférenciées des ménages en tant que producteurs de biens et services
             pour usage propre
               * `V` -  Activités des organisations et organismes extraterritoriaux
+
+            Sections suivantes de la
+            <a href=https://www.insee.fr/fr/information/2120875>NAF 2008</a> :
+
+              * `J` -  Information et communication
+              * `K` -  Activités financières et d'assurance
+              * `L` -  Activités immobilières
+              * `M` -  Activités spécialisées, scientifiques et techniques
+              * `N` -  Activités de services administratifs et de soutien
+              * `O` -  Administration publique
+              * `P` -  Enseignement
+              * `Q` -  Santé humaine et action sociale
+              * `R` -  Arts, spectacles et activités récréatives
+              * `S` -  Autres activités de services
+              * `T` -  Activités des ménages en tant qu'employeurs ; activités
+            indifférenciées des ménages en tant que producteurs de biens et services
+            pour usage propre
+              * `U` -  Activités extra-territoriales
+
+            Sections de la NAF 1993 et 2003 :
+
+              * `A` -  Agriculture, chasse, sylviculture
+              * `B` -  Pêche, aquaculture
+              * `C` -  Industries extractives
+              * `D` -  Industrie manufacturière
+              * `E` -  Production et distribution d'électricité, de gaz et d'eau
+              * `F` -  Construction
+              * `G` -  Commerce ; réparations automobile et d'articles domestiques
+              * `H` -  Hôtels et restaurants
+              * `I` -  Transports et communications
+              * `J` -  Activités financières
+              * `K` -  Immobilier, location et services aux entreprises
+              * `L` -  Administration publique
+              * `M` -  Éducation
+              * `N` -  Santé et action sociale
+              * `O` -  Services collectifs, sociaux et personnels
+              * `P` -  Services domestiques
+              * `Q` -  Activités extra-territoriales
 
             Ce paramètre accepte une valeur unique ou une liste de valeurs
             séparées par des virgules.
@@ -754,24 +827,54 @@ paths:
         - name: activite_principale
           in: query
           description: >-
-            <a href=https://www.insee.fr/fr/information/8617910>Le
-            code NAF ou code APE, un code d'activité suivant la nomenclature NAF 2025 de
+            <a href=https://www.insee.fr/fr/information/2406147>Le
+            code NAF ou code APE, un code d'activité suivant la nomenclature de
             l'INSEE</a>. Ce paramètre accepte une valeur unique ou une liste de
             valeurs séparées par des virgules.
-            Seuls les codes NAF 2025 sont acceptés. Les entreprises qui ont gardé un ancien
-            code, notamment celles qui sont cessées, ne sortent donc pas avec ce filtre.
+            Les codes de toutes les nomenclatures (NAF 2025, 2008, 2003, 1993 et NAP) sont
+            acceptés, sans conversion de l'une à l'autre : les entreprises cessées ou en
+            sommeil gardent leur ancien code. Pour obtenir les entreprises actives et
+            cessées d'un secteur, indiquer les codes de chaque nomenclature (exemple :
+            `01.12Y,01.12Z`).
           example: 01.12Y,28.15Y
+          required: false
+          schema:
+            type: string
+        - name: nomenclature_activite_principale
+          in: query
+          description: >
+            Nomenclature du code `activite_principale` de l'unité légale (source : base
+            SIRENE). Combiné à `section_activite_principale`, ce filtre lève l'ambiguïté
+            d'une lettre : avec la section `K`, `NAF2025` ne garde que les
+            télécommunications et l'informatique, `NAFRev2` que la finance et l'assurance.
+
+              * `NAF2025` - NAF 2025
+              * `NAFRev2` - NAF 2008
+              * `NAFRev1` - NAF 2003
+              * `NAF1993` - NAF 1993
+              * `NAP` - Nomenclature d'activités et de produits, avant 1993
+
+            Ce paramètre accepte une valeur unique ou une liste de valeurs
+            séparées par des virgules.
+          example: "NAF2025,NAFRev2"
           required: false
           schema:
             type: string
         - name: section_activite_principale
           in: query
           description: >
-            <a href=https://www.insee.fr/fr/information/8617910>Section NAF 2025 de
+            <a href=https://www.insee.fr/fr/information/2406147>Section de
 
-            l'activité principale</a>. Les entreprises dont le code n'est pas en NAF 2025,
-            notamment celles qui sont cessées, n'ont pas de section et ne sortent donc pas
-            avec ce filtre.
+            l'activité principale</a>, dans la nomenclature du code
+            `activite_principale` de chaque entreprise. Une même lettre peut donc désigner
+            des secteurs différents : `K` renvoie à la fois les télécommunications et
+            l'informatique (NAF 2025), la finance et l'assurance (NAF 2008), l'immobilier
+            et les services aux entreprises (NAF 1993 et 2003). Les codes d'avant 1993
+            (exemple : `64.11`) n'ont pas de section.
+            Le filtre `nomenclature_activite_principale` permet de ne garder qu'une
+            nomenclature.
+
+            Sections communes à la NAF 2025 et à la NAF 2008 :
 
               * `A` - Agriculture, sylviculture et pêche
               * `B` - Industries extractives
@@ -781,9 +884,14 @@ paths:
               * `E` - Production et distribution d'eau ; assainissement, gestion des
             déchets et dépollution
               * `F` -  Construction
-              * `G` -  Commerce
+              * `G` -  Commerce (y compris réparation d'automobiles et de motocycles en
+            NAF 2008)
               * `H` -  Transports et entreposage
               * `I` -  Hébergement et restauration
+
+            Sections suivantes de la
+            <a href=https://www.insee.fr/fr/information/8617910>NAF 2025</a> :
+
               * `J` -  Édition, diffusion et activités de production et de distribution
             de contenu
               * `K` -  Télécommunications, programmation informatique, conseil,
@@ -801,6 +909,44 @@ paths:
             indifférenciées des ménages en tant que producteurs de biens et services
             pour usage propre
               * `V` -  Activités des organisations et organismes extraterritoriaux
+
+            Sections suivantes de la
+            <a href=https://www.insee.fr/fr/information/2120875>NAF 2008</a> :
+
+              * `J` -  Information et communication
+              * `K` -  Activités financières et d'assurance
+              * `L` -  Activités immobilières
+              * `M` -  Activités spécialisées, scientifiques et techniques
+              * `N` -  Activités de services administratifs et de soutien
+              * `O` -  Administration publique
+              * `P` -  Enseignement
+              * `Q` -  Santé humaine et action sociale
+              * `R` -  Arts, spectacles et activités récréatives
+              * `S` -  Autres activités de services
+              * `T` -  Activités des ménages en tant qu'employeurs ; activités
+            indifférenciées des ménages en tant que producteurs de biens et services
+            pour usage propre
+              * `U` -  Activités extra-territoriales
+
+            Sections de la NAF 1993 et 2003 :
+
+              * `A` -  Agriculture, chasse, sylviculture
+              * `B` -  Pêche, aquaculture
+              * `C` -  Industries extractives
+              * `D` -  Industrie manufacturière
+              * `E` -  Production et distribution d'électricité, de gaz et d'eau
+              * `F` -  Construction
+              * `G` -  Commerce ; réparations automobile et d'articles domestiques
+              * `H` -  Hôtels et restaurants
+              * `I` -  Transports et communications
+              * `J` -  Activités financières
+              * `K` -  Immobilier, location et services aux entreprises
+              * `L` -  Administration publique
+              * `M` -  Éducation
+              * `N` -  Santé et action sociale
+              * `O` -  Services collectifs, sociaux et personnels
+              * `P` -  Services domestiques
+              * `Q` -  Activités extra-territoriales
 
             Ce paramètre accepte une valeur unique ou une liste de valeurs
             séparées par des virgules.
@@ -1063,6 +1209,14 @@ components:
           description: >-
             Activité principale de l'établissement (source :
             base SIRENE).
+        nomenclature_activite_principale:
+          type: string
+          nullable: true
+          example: "NAF2025"
+          description: >-
+            Nomenclature du code `activite_principale` de l'établissement : `NAF2025`,
+            `NAFRev2` (NAF 2008), `NAFRev1` (NAF 2003), `NAF1993` ou `NAP` (avant 1993)
+            (source : base SIRENE).
         activite_principale_naf25:
           type: string
           nullable: true
@@ -1297,6 +1451,14 @@ components:
           description: >-
             Activité principale de l'établissement (source :
             base SIRENE).
+        nomenclature_activite_principale:
+          type: string
+          nullable: true
+          example: "NAF2025"
+          description: >-
+            Nomenclature du code `activite_principale` de l'établissement : `NAF2025`,
+            `NAFRev2` (NAF 2008), `NAFRev1` (NAF 2003), `NAF1993` ou `NAP` (avant 1993)
+            (source : base SIRENE).
         activite_principale_naf25:
           type: string
           nullable: true
@@ -1697,6 +1859,14 @@ components:
           description: >-
             Code de l'activité principale exercée (APE) par l'unité
             légale (source : base SIRENE).
+        nomenclature_activite_principale:
+          type: string
+          nullable: true
+          example: "NAF2025"
+          description: >-
+            Nomenclature du code `activite_principale` de l'unité légale : `NAF2025`,
+            `NAFRev2` (NAF 2008), `NAFRev1` (NAF 2003), `NAF1993` ou `NAP` (avant 1993)
+            (source : base SIRENE).
         activite_principale_naf25:
           type: string
           nullable: true
@@ -1781,8 +1951,10 @@ components:
           nullable: true
           example: "H"
           description: >-
-            Section NAF 2025, calculée à partir de l'activité principale. Null si le code
-            de l'activité principale n'est pas en NAF 2025.
+            Calculée à partir de l'activité principale, dans la nomenclature de son code
+            (NAF 2025, 2008, 2003 ou 1993). Une même lettre peut désigner des secteurs
+            différents d'une nomenclature à l'autre : voir
+            `nomenclature_activite_principale`. Null pour les codes d'avant 1993.
         tranche_effectif_salarie:
           type: string
           example: "53"

@@ -6,6 +6,7 @@ from pydantic import BaseModel, field_validator, model_validator
 
 from app.controller.field_validation import (
     FIELD_LENGTHS,
+    NOMENCLATURES_ACTIVITE_PRINCIPALE,
     NUMERIC_FIELD_LIMITS,
     VALID_ADMIN_FIELDS_TO_SELECT,
     VALID_FIELD_VALUES,
@@ -32,6 +33,7 @@ class SearchParams(BaseModel):
     per_page: int = 10
     terms: str | None = None
     activite_principale_unite_legale: list | None = None
+    nomenclature_activite_principale_unite_legale: list | None = None
     # a_acces_espace_agent: bool | None = None # not needed for now
     categorie_entreprise: list | None = None
     commune: list | None = None
@@ -174,6 +176,17 @@ class SearchParams(BaseModel):
         list_of_values = str_to_list(clean_str(str_of_values))
         return list_of_values
 
+    @field_validator("nomenclature_activite_principale_unite_legale", mode="before")
+    def convert_str_to_nomenclatures(cls, str_of_values: str) -> list[str]:
+        """The index is case-sensitive: "nafrev2" must be searched as "NAFRev2"."""
+        index_values = {
+            value.upper(): value for value in NOMENCLATURES_ACTIVITE_PRINCIPALE
+        }
+        return [
+            index_values.get(value, value)
+            for value in str_to_list(clean_str(str_of_values))
+        ]
+
     @field_validator("code_postal", "commune", "epci", mode="after")
     def list_of_values_should_match_regular_expression(
         cls, list_values: list[str], info
@@ -197,18 +210,24 @@ class SearchParams(BaseModel):
         "section_activite_principale",
         "region",
         "activite_principale_unite_legale",
+        "nomenclature_activite_principale_unite_legale",
         mode="after",
     )
     def list_of_values_must_be_valid(cls, list_of_values: list[str], info) -> list[str]:
-        valid_values = VALID_FIELD_VALUES[info.field_name]["valid_values"]
+        field = VALID_FIELD_VALUES[info.field_name]
+        valid_values = field["valid_values"]
         for value in list_of_values:
             if value not in valid_values:
-                raise InvalidParamError(
-                    f"Au moins un paramètre "
-                    f"`{VALID_FIELD_VALUES[info.field_name]['alias']}` "
-                    f"est non valide. "
-                    f"Les valeurs valides : {[value for value in valid_values]}."
-                )
+                message = f"Au moins un paramètre `{field['alias']}` est non valide. "
+                if "valid_examples" in field:
+                    message += (
+                        f"Exemples de valeurs valides : {field['valid_examples']}."
+                    )
+                else:
+                    message += (
+                        f"Les valeurs valides : {[value for value in valid_values]}."
+                    )
+                raise InvalidParamError(message)
         return list_of_values
 
     @field_validator("type_personne", "etat_administratif_unite_legale", mode="after")

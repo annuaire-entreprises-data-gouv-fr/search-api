@@ -15,6 +15,7 @@ class SearchParamsBuilder:
         "date_naissance_personne_max": "max_date_naiss_personne",
         "etat_administratif": "etat_administratif_unite_legale",
         "activite_principale": "activite_principale_unite_legale",
+        "nomenclature_activite_principale": "nomenclature_activite_principale_unite_legale",
         "code_commune": "commune",
         "tranche_effectif_salarie": "tranche_effectif_salarie_unite_legale",
         "long": "lon",

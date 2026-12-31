@@ -24,6 +24,7 @@ def build_es_search_geo_query(es_search_builder):
         es_search_builder.search_params,
         filters_to_include=[
             "activite_principale_unite_legale",
+            "nomenclature_activite_principale_unite_legale",
             "section_activite_principale",
         ],
     )

@@ -1,10 +1,15 @@
 from typing import Any
 
 from app.labels.helpers import (
+    CODES_NAF,
+    CODES_NAF03,
     CODES_NAF25,
+    CODES_NAF93,
+    CODES_NAP,
     DEPARTEMENTS,
     NATURES_JURIDIQUES,
     REGIONS,
+    SECTIONS_CODES_NAF,
     SECTIONS_CODES_NAF25,
     TRANCHES_EFFECTIFS,
 )
@@ -27,6 +32,10 @@ VALID_ADMIN_FIELDS_TO_SELECT = [
     "BODACC",
     "ADMIN",
 ]
+
+# Values provided by the INSEE, used as is in the Elasticsearch index.
+# "NAF2025" is the expected value, to be confirmed with the January 2027 stock file.
+NOMENCLATURES_ACTIVITE_PRINCIPALE = ["NAF2025", "NAFRev2", "NAFRev1", "NAF1993", "NAP"]
 
 NUMERIC_FIELD_LIMITS: dict[str, dict[str, Any]] = {
     "page": {"min": 1, "max": 1000, "default": 1, "alias": "page"},
@@ -92,7 +101,7 @@ VALID_FIELD_VALUES = {
         "alias": "tranche_effectif_salarie",
     },
     "section_activite_principale": {
-        "valid_values": SECTIONS_CODES_NAF25,
+        "valid_values": SECTIONS_CODES_NAF | SECTIONS_CODES_NAF25,
         "alias": "section_activite_principale",
     },
     "region": {
@@ -100,8 +109,16 @@ VALID_FIELD_VALUES = {
         "alias": "region",
     },
     "activite_principale_unite_legale": {
-        "valid_values": CODES_NAF25,
+        "valid_values": CODES_NAF25 | CODES_NAF | CODES_NAF03 | CODES_NAF93 | CODES_NAP,
         "alias": "activite_principale",
+        "valid_examples": (
+            "`01.12Y` (NAF 2025), `01.12Z` (NAF 2008), `52.4C` (NAF 2003 et 1993), "
+            "`64.11` (NAP)"
+        ),
+    },
+    "nomenclature_activite_principale_unite_legale": {
+        "valid_values": NOMENCLATURES_ACTIVITE_PRINCIPALE,
+        "alias": "nomenclature_activite_principale",
     },
     "commune": {
         "valid_values": r"^([013-9]\d|2[AB1-9])\d{3}$",

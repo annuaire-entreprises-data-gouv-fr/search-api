@@ -20,6 +20,7 @@ class Etablissement(BaseModel):
 
     a_opco: bool = False
     activite_principale: str | None = None
+    nomenclature_activite_principale: str | None = None
     activite_principale_naf25: str | None = Field(
         default=None,
         deprecated=True,
@@ -213,6 +214,7 @@ class UniteLegaleResponse(BaseModel):
     nombre_etablissements_ouverts: int | None = None
     siege: Etablissement | None = None
     activite_principale: str | None = None
+    nomenclature_activite_principale: str | None = None
     activite_principale_naf25: str | None = Field(
         default=None,
         deprecated=True,

@@ -5,12 +5,12 @@ import app.labels as labels_package
 
 # List of module names to import
 file_modules = [
-    "codes-NAF",
+    "codes-NAF25",
     "departements",
     "natures-juridiques",
     "tranches-effectifs",
     "regions",
-    "sections-codes-NAF",
+    "sections-codes-NAF25",
     "natures-entreprises",
 ]
 
@@ -28,10 +28,10 @@ loaded_files = {
 }
 
 # Accessing the data
-CODES_NAF = loaded_files["CODES-NAF"]
+CODES_NAF25 = loaded_files["CODES-NAF25"]
 DEPARTEMENTS = loaded_files["DEPARTEMENTS"]
 NATURES_JURIDIQUES = loaded_files["NATURES-JURIDIQUES"]
 TRANCHES_EFFECTIFS = loaded_files["TRANCHES-EFFECTIFS"]
 REGIONS = loaded_files["REGIONS"]
-SECTIONS_CODES_NAF = loaded_files["SECTIONS-CODES-NAF"]
+SECTIONS_CODES_NAF25 = loaded_files["SECTIONS-CODES-NAF25"]
 NATURES_ENTREPRISES = loaded_files["NATURES-ENTREPRISES"]

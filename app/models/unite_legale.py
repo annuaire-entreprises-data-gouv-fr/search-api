@@ -20,7 +20,11 @@ class Etablissement(BaseModel):
 
     a_opco: bool = False
     activite_principale: str | None = None
-    activite_principale_naf25: str | None = None
+    activite_principale_naf25: str | None = Field(
+        default=None,
+        deprecated=True,
+        description="Deprecated: always null, use `activite_principale` instead. Will be removed in a future version.",
+    )
     activite_principale_registre_metier: str | None = None
     ancien_siege: bool | None = None
     annee_tranche_effectif_salarie: str | None = None
@@ -209,7 +213,11 @@ class UniteLegaleResponse(BaseModel):
     nombre_etablissements_ouverts: int | None = None
     siege: Etablissement | None = None
     activite_principale: str | None = None
-    activite_principale_naf25: str | None = None
+    activite_principale_naf25: str | None = Field(
+        default=None,
+        deprecated=True,
+        description="Deprecated: always null, use `activite_principale` instead. Will be removed in a future version.",
+    )
     categorie_entreprise: str | None = None
     caractere_employeur: str | None = None
     annee_categorie_entreprise: str | None = None

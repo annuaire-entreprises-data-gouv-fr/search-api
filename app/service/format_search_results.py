@@ -72,9 +72,7 @@ def build_unite_legale_base(data):
             get_value(data, "nombre_etablissements_ouverts", 0)
         ),
         "activite_principale": get_value(data, "activite_principale_unite_legale"),
-        "activite_principale_naf25": get_value(
-            data, "activite_principale_naf25_unite_legale"
-        ),
+        "activite_principale_naf25": None,  # deprecated field, always null, kept for backward compatibility
         "categorie_entreprise": get_value(data, "categorie_entreprise"),
         "caractere_employeur": get_value(data, "caractere_employeur"),
         "annee_categorie_entreprise": get_value(data, "annee_categorie_entreprise"),

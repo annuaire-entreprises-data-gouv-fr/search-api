@@ -13,7 +13,7 @@ def format_etablissement(source_etablissement):
     formatted_etablissement = {
         "a_opco": get_field("a_opco", False),
         "activite_principale": get_field("activite_principale"),
-        "activite_principale_naf25": get_field("activite_principale_naf25"),
+        "activite_principale_naf25": None,  # deprecated field, always null, kept for backward compatibility
         "activite_principale_registre_metier": get_field(
             "activite_principale_registre_metier"
         ),

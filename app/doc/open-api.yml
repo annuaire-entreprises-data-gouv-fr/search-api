@@ -116,12 +116,14 @@ paths:
         - name: activite_principale
           in: query
           description: >-
-            <a href=https://www.insee.fr/fr/information/2406147>Le
-            code NAF ou code APE, un code d'activité suivant la nomenclature de
+            <a href=https://www.insee.fr/fr/information/8617910>Le
+            code NAF ou code APE, un code d'activité suivant la nomenclature NAF 2025 de
             l'INSEE</a>. Ce paramètre accepte une valeur unique ou une liste de
             valeurs séparées par des virgules.
+            Seuls les codes NAF 2025 sont acceptés. Les entreprises qui ont gardé un ancien
+            code, notamment celles qui sont cessées, ne sortent donc pas avec ce filtre.
             Il ne s'applique qu'à l'unité légale, et non à ses établissements.
-          example: "01.12Z,28.15Z"
+          example: "01.12Y,28.15Y"
           required: false
           schema:
             type: string
@@ -464,9 +466,11 @@ paths:
         - name: section_activite_principale
           in: query
           description: >
-            <a href=https://www.insee.fr/fr/information/2120875>Section de
+            <a href=https://www.insee.fr/fr/information/8617910>Section NAF 2025 de
 
-            l'activité principale :</a>
+            l'activité principale</a>. Les entreprises dont le code n'est pas en NAF 2025,
+            notamment celles qui sont cessées, n'ont pas de section et ne sortent donc pas
+            avec ce filtre.
 
               * `A` - Agriculture, sylviculture et pêche
               * `B` - Industries extractives
@@ -476,23 +480,26 @@ paths:
               * `E` - Production et distribution d'eau ; assainissement, gestion des
             déchets et dépollution
               * `F` -  Construction
-              * `G` -  Commerce ; réparation d'automobiles et de motocycles
+              * `G` -  Commerce
               * `H` -  Transports et entreposage
               * `I` -  Hébergement et restauration
-              * `J` -  Information et communication
-              * `K` -  Activités financières et d'assurance
-              * `L` -  Activités immobilières
-              * `M` -  Activités spécialisées, scientifiques et techniques
-              * `N` -  Activités de services administratifs et de soutien
-              * `O` -  Administration publique
-              * `P` -  Enseignement
-              * `Q` -  Santé humaine et action sociale
-              * `R` -  Arts, spectacles et activités récréatives
-              * `S` -  Autres activités de services
-              * `T` -  Activités des ménages en tant qu'employeurs ; activités
+              * `J` -  Édition, diffusion et activités de production et de distribution
+            de contenu
+              * `K` -  Télécommunications, programmation informatique, conseil,
+            infrastructure informatique et autres activités de service d'information
+              * `L` -  Activités financières et d'assurance
+              * `M` -  Activités immobilières
+              * `N` -  Activités spécialisées, scientifiques et techniques
+              * `O` -  Activités de service administratif et de soutien
+              * `P` -  Administration publique et défense ; sécurité sociale obligatoire
+              * `Q` -  Enseignement
+              * `R` -  Santé humaine et activités d'action sociale
+              * `S` -  Arts, sports et activités récréatives
+              * `T` -  Autres activités de services
+              * `U` -  Activités des ménages en tant qu'employeurs ; activités
             indifférenciées des ménages en tant que producteurs de biens et services
             pour usage propre
-              * `U` -  Activités extra-territoriales
+              * `V` -  Activités des organisations et organismes extraterritoriaux
 
             Ce paramètre accepte une valeur unique ou une liste de valeurs
             séparées par des virgules.
@@ -747,20 +754,24 @@ paths:
         - name: activite_principale
           in: query
           description: >-
-            <a https://www.insee.fr/fr/information/2406147>Le
-            code NAF ou code APE, un code d'activité suivant la nomenclature de
+            <a href=https://www.insee.fr/fr/information/8617910>Le
+            code NAF ou code APE, un code d'activité suivant la nomenclature NAF 2025 de
             l'INSEE</a>. Ce paramètre accepte une valeur unique ou une liste de
             valeurs séparées par des virgules.
-          example: 01.12Z,28.15Z
+            Seuls les codes NAF 2025 sont acceptés. Les entreprises qui ont gardé un ancien
+            code, notamment celles qui sont cessées, ne sortent donc pas avec ce filtre.
+          example: 01.12Y,28.15Y
           required: false
           schema:
             type: string
         - name: section_activite_principale
           in: query
           description: >
-            <a href=https://www.insee.fr/fr/information/2120875>Section de
+            <a href=https://www.insee.fr/fr/information/8617910>Section NAF 2025 de
 
-            l'activité principale :</a>
+            l'activité principale</a>. Les entreprises dont le code n'est pas en NAF 2025,
+            notamment celles qui sont cessées, n'ont pas de section et ne sortent donc pas
+            avec ce filtre.
 
               * `A` - Agriculture, sylviculture et pêche
               * `B` - Industries extractives
@@ -770,23 +781,26 @@ paths:
               * `E` - Production et distribution d'eau ; assainissement, gestion des
             déchets et dépollution
               * `F` -  Construction
-              * `G` -  Commerce ; réparation d'automobiles et de motocycles
+              * `G` -  Commerce
               * `H` -  Transports et entreposage
               * `I` -  Hébergement et restauration
-              * `J` -  Information et communication
-              * `K` -  Activités financières et d'assurance
-              * `L` -  Activités immobilières
-              * `M` -  Activités spécialisées, scientifiques et techniques
-              * `N` -  Activités de services administratifs et de soutien
-              * `O` -  Administration publique
-              * `P` -  Enseignement
-              * `Q` -  Santé humaine et action sociale
-              * `R` -  Arts, spectacles et activités récréatives
-              * `S` -  Autres activités de services
-              * `T` -  Activités des ménages en tant qu'employeurs ; activités
+              * `J` -  Édition, diffusion et activités de production et de distribution
+            de contenu
+              * `K` -  Télécommunications, programmation informatique, conseil,
+            infrastructure informatique et autres activités de service d'information
+              * `L` -  Activités financières et d'assurance
+              * `M` -  Activités immobilières
+              * `N` -  Activités spécialisées, scientifiques et techniques
+              * `O` -  Activités de service administratif et de soutien
+              * `P` -  Administration publique et défense ; sécurité sociale obligatoire
+              * `Q` -  Enseignement
+              * `R` -  Santé humaine et activités d'action sociale
+              * `S` -  Arts, sports et activités récréatives
+              * `T` -  Autres activités de services
+              * `U` -  Activités des ménages en tant qu'employeurs ; activités
             indifférenciées des ménages en tant que producteurs de biens et services
             pour usage propre
-              * `U` -  Activités extra-territoriales
+              * `V` -  Activités des organisations et organismes extraterritoriaux
 
             Ce paramètre accepte une valeur unique ou une liste de valeurs
             séparées par des virgules.
@@ -1045,16 +1059,18 @@ components:
       properties:
         activite_principale:
           type: string
-          example: "53.10Z"
+          example: "53.10Y"
           description: >-
             Activité principale de l'établissement (source :
             base SIRENE).
         activite_principale_naf25:
           type: string
-          example: "53.10A"
+          nullable: true
+          deprecated: true
+          example: null
           description: >-
-            Activité principale de l'établissement selon la nomenclature NAF 2025
-            (source : base SIRENE). Champ temporaire, supprimé à compter du 1er janvier 2027.
+            ⚠️ Déprécié : champ toujours null, utiliser le champ
+            activite_principale à la place.
         ancien_siege:
           type: boolean
           example: false
@@ -1277,16 +1293,18 @@ components:
       properties:
         activite_principale:
           type: string
-          example: "53.10Z"
+          example: "53.10Y"
           description: >-
             Activité principale de l'établissement (source :
             base SIRENE).
         activite_principale_naf25:
           type: string
-          example: "53.10A"
+          nullable: true
+          deprecated: true
+          example: null
           description: >-
-            Activité principale de l'établissement selon la nomenclature NAF 2025
-            (source : base SIRENE). Champ temporaire, supprimé à compter du 1er janvier 2027.
+            ⚠️ Déprécié : champ toujours null, utiliser le champ
+            activite_principale à la place.
         activite_principale_registre_metier:
           type: string
           nullable: true
@@ -1675,16 +1693,18 @@ components:
             #/components/schemas/siege
         activite_principale:
           type: string
-          example: "53.10Z"
+          example: "53.10Y"
           description: >-
             Code de l'activité principale exercée (APE) par l'unité
             légale (source : base SIRENE).
         activite_principale_naf25:
           type: string
-          example: "53.10A"
+          nullable: true
+          deprecated: true
+          example: null
           description: >-
-            Activité principale de l'unité légale selon la nomenclature NAF 2025
-            (source : base SIRENE). Champ temporaire, supprimé à compter du 1er janvier 2027.
+            ⚠️ Déprécié : champ toujours null, utiliser le champ
+            activite_principale à la place.
         categorie_entreprise:
           type: string
           example: "GE"
@@ -1758,8 +1778,11 @@ components:
             Catégorie juridique de l'unité légale (source : base SIRENE).
         section_activite_principale:
           type: string
+          nullable: true
           example: "H"
-          description: Calculée à partir de l'activité principale.
+          description: >-
+            Section NAF 2025, calculée à partir de l'activité principale. Null si le code
+            de l'activité principale n'est pas en NAF 2025.
         tranche_effectif_salarie:
           type: string
           example: "53"

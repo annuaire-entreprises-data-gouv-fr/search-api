@@ -1,11 +1,11 @@
 from typing import Any
 
 from app.labels.helpers import (
-    CODES_NAF,
+    CODES_NAF25,
     DEPARTEMENTS,
     NATURES_JURIDIQUES,
     REGIONS,
-    SECTIONS_CODES_NAF,
+    SECTIONS_CODES_NAF25,
     TRANCHES_EFFECTIFS,
 )
 
@@ -92,7 +92,7 @@ VALID_FIELD_VALUES = {
         "alias": "tranche_effectif_salarie",
     },
     "section_activite_principale": {
-        "valid_values": SECTIONS_CODES_NAF,
+        "valid_values": SECTIONS_CODES_NAF25,
         "alias": "section_activite_principale",
     },
     "region": {
@@ -100,7 +100,7 @@ VALID_FIELD_VALUES = {
         "alias": "region",
     },
     "activite_principale_unite_legale": {
-        "valid_values": CODES_NAF,
+        "valid_values": CODES_NAF25,
         "alias": "activite_principale",
     },
     "commune": {
@@ -109,7 +109,8 @@ VALID_FIELD_VALUES = {
     },
     "code_postal": {
         "valid_values": r"^((0[1-9])|([1-8][0-9])|(9[0-8])|(2A)|(2B))[0-9]{3}$",
-        "alias": "activite_principale",
+        "alias": "code_postal",
+        "expected_format": "`12345`",
     },
     "epci": {
         "valid_values": r"^\d{9}$",

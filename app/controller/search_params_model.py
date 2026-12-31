@@ -178,13 +178,15 @@ class SearchParams(BaseModel):
     def list_of_values_should_match_regular_expression(
         cls, list_values: list[str], info
     ) -> list[str]:
+        field = VALID_FIELD_VALUES[info.field_name]
         for value in list_values:
-            valid_values = VALID_FIELD_VALUES[info.field_name]["valid_values"]
-            if not re.search(valid_values, value):
-                raise InvalidParamError(
-                    f"Au moins une valeur du paramètre {info.field_name} "
-                    "est non valide."
+            if not re.search(field["valid_values"], value):
+                message = (
+                    f"Au moins une valeur du paramètre {field['alias']} est non valide."
                 )
+                if "expected_format" in field:
+                    message += f" Format attendu : {field['expected_format']}."
+                raise InvalidParamError(message)
         return list_values
 
     @field_validator(
